@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Add Person</h1>
+
+<form action="#" method="POST" enctype="multipart/form-data">
+    <label for="title">Person name:</label>
+    <input type="text" id="title" name="name" required>
+    
+
+    <label for="release_year">Born:</label>
+    <input type="date" name="born" id="release_year">
+
+    <label for="image">Person Image:</label>
+    <input type="file" id="image" name="image" accept="image/*" required onchange="previewImage(event)">
+    <div id="image-preview-container" style="display:none;">
+        <h3>Image Preview:</h3>
+        <img id="image-preview" src="" alt="Selected Image" style="max-width: 100%; height: auto;">
+    </div>
+
+    <button type="submit">Add Person</button>
+</form>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+    }
+    form {
+        max-width: 400px;
+        margin: 0 auto;
+        padding: 20px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        background-color: #f9f9f9;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    button {
+        padding: 10px 20px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #45a049;
+    }
+
+    #image-preview-container {
+        margin-top: 10px;
+        padding: 10px;
+        border: 1px solid #ddd;
+        background-color: #f4f4f4;
+        display: none;
+    }
+
+    #image-preview {
+        max-width: 100%;
+        height: auto;
+    }
+</style>
+
+<script>
+    // Function to show the image preview
+    function previewImage(event) {
+        const previewContainer = document.getElementById('image-preview-container');
+        const previewImage = document.getElementById('image-preview');
+
+        // Get the file from the input
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                // Set the image source to the uploaded file
+                previewImage.src = e.target.result;
+                previewContainer.style.display = 'block';  // Show the preview container
+            };
+            reader.readAsDataURL(file); // Read the image file
+        }
+    }
+</script>
+
+{% endblock %}

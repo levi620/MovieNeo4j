@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- ========================= SECTION PAGETOP ========================= -->
+<section class="section-pagetop bg">
+    <div class="container">
+        <h2 class="title-page">{{ movie.title }}</h2>
+    </div>
+</section>
+<!-- ========================= SECTION PAGETOP END// ========================= -->
+
+<!-- ========================= SECTION CONTENT ========================= -->
+<section class="section-content padding-y">
+    <div class="container">
+        <div class="row">
+            <!-- Movie Poster -->
+            <div class="col-md-4">
+                {% if movie.image %}
+                <img style="width: 200px; height: 250px;"class="img-fluid" src="{{ url_for('static', filename='movies/' + movie.image) }}" alt="{{ movie.title }} poster">
+                {% else %}
+                <img class="img-fluid" src="{{ url_for('static', filename='actor/default-poster.jpg') }}" alt="Default movie poster">
+                {% endif %}
+            </div>
+
+            <!-- Movie Details -->
+            <div class="col-md-8">
+                <div class="card shadow-sm p-4">
+                    <h1>{{ movie.title }}</h1>
+                    <p><strong>Release Date:</strong> {{ det.movie.released if det.movie.released else 'No Release available.' }}</p>
+                    {%if det.directed%}
+                    <strong>Director:</strong>
+                    {%for i in det.directed%}
+                    <a href="{{ url_for('director_detail', director_id = i.did) }}"> {{i.name}} </a>
+                    {%endfor%}
+                    {%else%}
+                    <p><strong>Director:</strong> Unknown </p>
+                    {%endif%}
+                    {%if det.produced%}
+                    <strong>Producer:</strong>
+                    {%for i in det.produced%}
+                         <a href="{{ url_for('producer_detail', producer_id = i.pid) }}"> {{i.name}} </a>
+                    {%endfor%}
+                    {%else%}
+                        <p><strong>Producer:</strong> Unknown </p>
+                    {%endif%}
+
+                    {%if det.written%}
+                    <strong>Writer:</strong>
+                    {%for i in det.written%}
+                    <a href="{{ url_for('writer_detail', writer_id = i.wid) }}"> {{i.name}} </a>
+                    {%endfor%}
+                    {%else%}
+                    <p><strong>Writer:</strong> Unknown </p>
+                    {%endif%}
+
+
+                    {%if det.acted%}
+                    <strong>Actors:</strong>
+                    {%for i in det.acted%}
+                        <p><a href="{{ url_for('actor_detail', actor_id = i.aid) }}"> {{i.name}} </a>{{i.role}}</p>
+                    {%endfor%}
+                    {%else%}
+                    <p><strong>Actor:</strong> 'Unknown'</p>
+                    {%endif%}
+                    <p><strong>Description:</strong> {{ det.movie.description if det.movie.description else 'No description available.' }}</p>
+                    {% if det.rating  != 0%}
+                        <p><label for="star3" class="star">&#9733;</label> {{ det.rating }}/5</p>
+                    {% else %}
+                        <p><strong>Rating:</strong> Not rated yet.</p>
+                    {% endif %}
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Comments Section -->
+        <div class="mt-5">
+            <h3>Comments</h3>
+            <div class="card p-4">
+                <!-- Existing Comments -->
+                {% if comments %}
+                <ul class="list-unstyled">
+                    {% for i in comments %}
+                        <li class="mb-3">
+                            <strong>{{ i.name }}</strong>
+                            <p>{{ i.comment }}</p>
+                        </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p>No comments yet. Be the first to comment!</p>
+                {% endif %}
+                {% if email != '1' %}
+                <!-- Comment Form -->
+                <form action="#" method='POST'>
+                    <div class="form-group">
+                        <label for="text">Your Comment</label>
+                        <textarea id="text" name="text" class="form-control" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="rating">Your Rating</label>
+                        <select id="rating" name="rating" class="form-control" required>
+                            <option value="" disabled selected>Choose a rating</option>
+                            <option value="1">1 - Poor</option>
+                            <option value="2">2 - Fair</option>
+                            <option value="3">3 - Good</option>
+                            <option value="4">4 - Very Good</option>
+                            <option value="5">5 - Excellent</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Add Comment and Rating</button>
+                </form>
+                {%else%}
+                <p>Comment bichih bolo rating ughiin tuld newtersen baih shaardlagatai</p>
+                {%endif%}
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ========================= SECTION CONTENT END// ========================= -->
+{% endblock %}

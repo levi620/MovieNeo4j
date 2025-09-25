@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Relate Person to Movie</h1>
+
+<form method="POST" action="#">
+    <input type="hidden" name="action" value="add_person_to_movie">
+    
+    <!-- Person Selection with Search -->
+<!-- Person Selection with Search -->
+<div class="form-group">
+    <label for="personName">Хүний нэр:</label>
+    <input 
+        type="text" 
+        name="person_id" 
+        class="form-control" 
+        id="personName" 
+        placeholder="Хүний нэрийг бичиж хайна уу" 
+        list="personList" 
+        required>
+    <input type="hidden" name="pid" id="hiddenPersonId">
+    <datalist id="personList">
+        {% for person in persons %}
+            <option value="{{ person.name }}" data-id="{{ person.pid }}">{{ person.name }}</option>
+        {% endfor %}
+    </datalist>
+    
+</div>
+
+
+
+<!-- Movie Selection with Search -->
+<div class="form-group">
+    <label for="movieTitle">Киноны нэр:</label>
+    <input 
+        type="text" 
+        name="movie_id" 
+        class="form-control" 
+        id="movieTitle" 
+        placeholder="Киноны нэрийг бичиж хайна уу" 
+        list="movieList" 
+        required>
+        <input type="hidden" name="mid" id="hiddenMovieId">
+        <datalist id="movieList">
+            {% for movie in movies %}
+                <option value="{{ movie.title }}" data-id="{{ movie.mid }}">{{ movie.title }}</option>
+            {% endfor %}
+        </datalist>
+        
+</div>
+
+    <!-- Role Selection -->
+    <div class="form-group">
+        <label for="personRole">Үүрэг:</label>
+        <select name="role" class="form-control" id="personRole" required onchange="toggleRolesField(this)">
+            <option value="">Сонгох...</option>
+            <option value="PRODUCED">Продюсер</option>
+            <option value="DIRECTED">Найруулагч</option>
+            <option value="WROTE">Зохиолч</option>
+            <option value="ACTED_IN">Жүжигчин</option>
+        </select>
+    </div>
+
+    <!-- Roles Field (conditionally visible) -->
+    <div class="form-group" id="rolesField" style="display: none;">
+        <label for="roles">Дүрийн нэр:</label>
+        <input type="text" name="roles" class="form-control" id="roles" placeholder="Дүрийн нэр">
+    </div>
+
+    <script>
+        function toggleRolesField(selectElement) {
+            const rolesField = document.getElementById('rolesField');
+            rolesField.style.display = (selectElement.value === "ACTED_IN") ? "block" : "none";
+        }
+    </script>
+
+    <button type="submit" class="btn btn-primary">Relatee</button>
+</form>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+    }
+
+    form {
+        max-width: 400px;
+        margin: 0 auto;
+        padding: 20px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        background-color: #f9f9f9;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    select, button {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    button {
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #45a049;
+    }
+</style>
+
+<script>
+    // Initialize Select2 on all elements with the class "searchable"
+    $(document).ready(function() {
+        $('.searchable').select2({
+            placeholder: "Start typing to search",
+            allowClear: true
+        });
+    });
+
+</script>
+<script>
+    document.getElementById('personName').addEventListener('input', function () {
+        const selectedName = this.value;
+        const personList = document.querySelectorAll('#personList option');
+        const hiddenPersonField = document.getElementById('hiddenPersonId');
+
+        personList.forEach(option => {
+            if (option.value === selectedName) {
+                hiddenPersonField.value = option.getAttribute('data-id');
+            }
+        });
+    });
+
+    document.getElementById('movieTitle').addEventListener('input', function () {
+        const selectedTitle = this.value;
+        const movieList = document.querySelectorAll('#movieList option');
+        const hiddenMovieField = document.getElementById('hiddenMovieId');
+
+        movieList.forEach(option => {
+            if (option.value === selectedTitle) {
+                hiddenMovieField.value = option.getAttribute('data-id');
+            }
+        });
+    });
+</script>
+
+{% endblock %}
+

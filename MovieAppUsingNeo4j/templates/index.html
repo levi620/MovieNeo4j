@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{%block content%}
+<!-- ========================= SECTION PAGETOP ========================= -->
+<section class="section-pagetop bg">
+<div class="container">
+	<h2 class="title-page">Кинонууд</h2>
+	
+</div> <!-- container //  -->
+</section>
+<!-- ========================= SECTION INTRO END// ========================= -->
+
+<!-- ========================= SECTION CONTENT ========================= -->
+<section class="section-content padding-y">
+<div class="container">
+
+	<form action="#" method="POST">	
+<div class="row">
+	<aside class="col-md-3">
+<div class="card">
+	<article class="filter-group">
+		<header class="card-header">
+			<a href="#" data-toggle="collapse" data-target="#collapse_1" aria-expanded="true" class="">
+				<i class="icon-control fa fa-chevron-down"></i>
+				<h6 class="title">Киноны нэрээр хайх</h6>
+			</a>	
+		</header>
+		<div class="filter-content collapse show" id="collapse_1">
+			<div class="card-body">
+				<input class="form-control" type="text" name="title" placeholder="Киноны нэр">
+			</div> <!-- card-body.// -->
+		</div>
+	</article> <!-- filter-group  .// -->
+	<article class="filter-group">
+		<header class="card-header">
+			<a href="#" data-toggle="collapse" data-target="#collapse_3" aria-expanded="true" class="">
+				<i class="icon-control fa fa-chevron-down"></i>
+				<h6 class="title">Кино нээлт хийсэн он </h6>
+			</a>
+		</header>
+		<div class="filter-content collapse show" id="collapse_3">
+			<div class="card-body">
+				
+				<div class="form-row">
+				<div class="form-group col-md-6">
+				  <label>Эхлэх он</label>
+				  <!-- <input class="form-control" placeholder="$0" type="number"> -->
+				  <select id="cars" name="ehdate">
+					{% for i in range(1900,2024)%}
+					<option value="{{i}}">{{i}}</option>
+					{%endfor%}
+					<option value="0" selected>0</option>
+				  </select>
+				</div>
+				<div class="form-group text-right col-md-6">
+				  <label>Дуусах он</label>
+				  <select id="cars" name="dudate">
+					{% for i in range(1900,2025)%}
+					<option value="{{i}}">{{i}}</option>
+					{%endfor%}
+					<option value="0" selected>0</option>
+				  </select>
+				</div>
+				</div> <!-- form-row.// -->
+				<button type="submit", method = 'POST' class="btn btn-block btn-primary">Хайх</button>
+			</div><!-- card-body.// -->
+		</div>
+	</article> <!-- filter-group .// -->
+	</form>
+</div> <!-- card.// -->
+
+	</aside> <!-- col.// -->
+	<main class="col-md-9">
+
+<header class="border-bottom mb-4 pb-3">
+		<div class="form-inline">
+			<span class="mr-md-auto">{{length}} Кино олдлоо </span>
+			
+		</div>
+</header><!-- sect-heading -->
+<div class="row">
+		{% for i in movies%}
+		<div class="col-md-4">
+			<figure class="card card-product-grid">
+				<div class="img-wrap">
+					 {%if i.image%}
+					<img src="{{ url_for('static', filename='movies/' + i.image) }}" alt="Энд киноны зураг байна">
+					{%endif%}
+				</div> <!-- img-wrap.// -->
+				<figcaption class="info-wrap">
+					<div class="fix-height">
+						<a href="./product-detail.html" class="title">{{i.title}}</a>
+						<div class="price-wrap mt-2">
+							<span class="price">огноо: {{i.released}}</span>
+						</div> <!-- price-wrap.// -->
+					</div>
+                    {% if session.get('email') %}
+					<a href="{{ url_for('movie_detail', movie_id=i.id, email=session.get('email', [])[0] ) }}" class="btn btn-block btn-primary">Дэлгэрэнгүй </a>	
+                {% else %}
+					<a href="{{ url_for('movie_detail', movie_id=i.id, email='1')}}" class="btn btn-block btn-primary">Дэлгэрэнгүй </a>	
+                {% endif %}
+				</figcaption>
+			</figure>
+		</div> <!-- col.// -->
+		{%endfor%}
+	</div> <!-- row end.// -->
+	<nav aria-label="Page navigation">
+		{{pg.links}}
+	</nav>
+	</main> <!-- col.// -->
+
+</div>
+
+</div> <!-- container .//  -->
+</section>
+{%endblock%}

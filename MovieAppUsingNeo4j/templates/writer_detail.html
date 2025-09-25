@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- ========================= SECTION PAGETOP ========================= -->
+<section class="section-pagetop bg">
+    <div class="container">
+        <h2 class="title-page">{{ movie.title }}</h2>
+    </div>
+</section>
+<!-- ========================= SECTION PAGETOP END// ========================= -->
+
+<!-- ========================= SECTION CONTENT ========================= -->
+<section class="section-content padding-y">
+    <div class="container">
+        <div class="row">
+            <!-- Movie Poster -->
+            <div class="col-md-4">
+                {% if movie[0].image %}
+                <img style="width: 200px; height: 250px;"class="img-fluid" src="{{ url_for('static', filename='actor/' + movie[0].image) }}" alt="{{ movie[0].name }}">
+                {% else %}
+                <img class="img-fluid" src="{{ url_for('static', filename='actor/default-poster.jpg') }}" alt="Default movie poster">
+                {% endif %}
+            </div>
+
+            <!-- Movie Details -->
+            <div class="col-md-8">
+                <div class="card shadow-sm p-4">
+                    <h1>{{ movie[0].name }}</h1>
+                    <p><strong>Born:</strong> {{ movie[0].born if movie[0].born else 'UNKNOWN' }}</p>
+                    <strong>Wrote Movies:</strong>
+                        {%for i in movie %}
+                            {% if session.get('email') %}
+                                <a href="{{ url_for('movie_detail', movie_id=i.mid, email=session.get('email')) }}"> {{i.title}} </a>	
+                            {% else %}
+                                <a href="{{ url_for('movie_detail', movie_id=i.mid, email='1')}}">{{i.title}} </a>	
+                            {% endif %}
+                        {%endfor%}
+                </div>
+            </div>
+        </div>
+
+        <!-- Comments Section -->
+    </div>
+</section>
+<!-- ========================= SECTION CONTENT END// ========================= -->
+{% endblock %}

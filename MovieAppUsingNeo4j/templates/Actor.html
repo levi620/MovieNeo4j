@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{%block content%}
+<!-- ========================= SECTION PAGETOP ========================= -->
+<section class="section-pagetop bg">
+<div class="container">
+	<h2 class="title-page">Жүжигчид</h2>
+	
+</div> <!-- container //  -->
+</section>
+<!-- ========================= SECTION INTRO END// ========================= -->
+
+<!-- ========================= SECTION CONTENT ========================= -->
+<section class="section-content padding-y">
+<div class="container">
+
+	<form action="#" method="POST">	
+<div class="row">
+	<aside class="col-md-3">
+<div class="card">  
+	<article class="filter-group">
+		<header class="card-header">
+			<a href="#" data-toggle="collapse" data-target="#collapse_1" aria-expanded="true" class="">
+				<i class="icon-control fa fa-chevron-down"></i>
+				<h6 class="title">Жүжигчний нэрээр хайх</h6>
+			</a>	
+		</header>
+		<div class="filter-content collapse show" id="collapse_1">
+			<div class="card-body">
+				<input class="form-control" type="text" name="aname" placeholder="Жүжигчний нэр">
+			</div> <!-- card-body.// -->
+            <button type="submit", method = 'POST' class="btn btn-block btn-primary">Хайх</button>
+		</div>
+	</article> <!-- filter-group  .// -->
+	</form>
+</div> <!-- card.// -->
+
+	</aside> <!-- col.// -->
+	<main class="col-md-9">
+
+<header class="border-bottom mb-4 pb-3">
+		<div class="form-inline">
+			<span class="mr-md-auto">{{length}} Жүжигчин олдлоо </span>
+			
+		</div>
+</header><!-- sect-heading -->
+<div class="row">
+		{% for i in actors%}
+		<div class="col-md-4">
+			<figure class="card card-product-grid">
+				<figcaption class="info-wrap">
+                    <div class="img-wrap">
+                        {%if i.image%}
+                       <img src="{{ url_for('static', filename='actor/' + i.image) }}" alt="Энд зураг байна">
+					   {% else %}
+					   <img class="img-fluid" src="{{ url_for('static', filename='actor/default-poster.jpg') }}" alt="Default movie poster">
+					   {% endif %}
+                   </div> 
+					<div class="fix-height">
+						<a href="./product-detail.html" class="title">{{i.name}}</a>
+					</div>
+					<a href="{{ url_for('actor_detail', actor_id=i.aid[0]) }}" class="btn btn-block btn-primary">Дэлгэрэнгүй </a>	
+				</figcaption>
+			</figure>
+		</div> <!-- col.// -->
+		{%endfor%}
+	</div> <!-- row end.// -->
+	<nav aria-label="Page navigation">
+		{{pg.links}}
+	</nav>
+	</main> <!-- col.// -->
+
+</div>
+
+</div> <!-- container .//  -->
+</section>
+{%endblock%}
